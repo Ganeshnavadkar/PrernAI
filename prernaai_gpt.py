@@ -1,8 +1,5 @@
-# import the tokenizer from the PrernaAI package from PrernaAI.engine  
-from PrernaAI.engine import Tokenizer
-# Create a tokenizer object
-tokenizer = Tokenizer()
-# Process a sample sentence
-result = tokenizer.tokenize("I love Python programming")
-# Display the tokenized words
-print(result)
+from PrernaAI.search import search_web
+# Receive a qwestion from the user
+qwestion = input("Ask PrernaAI : ")
+# Search the internet qwestion
+results = search_web(qwestion)

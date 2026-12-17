@@ -6,7 +6,7 @@ class PrernaAI:
 # Recive and process user message
     def chat(self):
 # Get a message from the user
-        message = input("Enter message: ")
+        message = input("Enter message: ").strip().lower()
 # Check wheter user says 
         if message == "Hello!":
             print("PrernaAI: Hello! how can i help you today?")
