@@ -1,14 +1,22 @@
+
 # Import the DDGS class to perform internet searches
 from ddgs import DDGS
-# Define a function to search the internet using the user's question
+
+# Define a function to search the internet
 def search_web(query):
 
     # Create a search engine object
-    search_engine = DDGS()
+    search_engine = DDGS(timeout=20)
 
-    # Search the internet using the user's question
-    results = search_engine.text(query, max_results=5)
+    try:
+        # Search the internet using the user's question
+        results = search_engine.text(query, max_results=5, backend="bing")    
+        # Return the search results
+        return results
 
-    # Return the search results to the calling program
-    return results
+    except Exception as error:
+        # Display the search error
+        print("PrernaAI search error:", error)
 
+        # Return an empty list if searching fails
+        return []
