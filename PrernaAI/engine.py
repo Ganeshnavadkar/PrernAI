@@ -16,19 +16,27 @@ def generate_response(results):
     # Create an empty response
     response = ""
 
+    seen = set()
+
     # Count useful search results
     count = 0
 
     # Process each search result
     for result in results:
-            # Get the title and description
+        # Get the title and description
         title = result.get("title", "")
         body = result.get("body", "")
+        url = result.get("href", "")
+
+        key = title.lower().strip()
+        if key in seen:
+            continue 
+            seen.add(key)
 
         # Check whether the description is available
         if body:
             # Add formatted information to the response
-            response += f"Title: {title}\nAnswer: {body[:300]}\n\n"
+            response += f"Title: {title}\nAnswer: {body[:300]}\nSource: {url}\n\n"
 
             # Increase the useful result count
             count += 1
